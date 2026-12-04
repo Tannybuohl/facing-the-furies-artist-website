@@ -2,6 +2,8 @@ import React from 'react';
 import { SONGS, PRESS_QUOTES, EP_ART_URL, BAND_PROFILE_URL, SOCIAL_LINKS } from '../data/bandData';
 import { SongPlayerCard } from '../components/SongPlayerCard';
 import { Radio, Headphones, Flame, Shield, Sparkles, ArrowRight, Award, Disc } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { EmberParticles } from '../components/EmberParticles';
 
 interface HomeProps {
   onRouteChange: (route: string) => void;
@@ -11,38 +13,91 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
   const featuredSong = SONGS[0]; // Thorn
   const openTheDoor = SONGS[1];
 
+  const { scrollY } = useScroll();
+  const backgroundY = useTransform(scrollY, [0, 600], [0, 180]);
+  const textOpacity = useTransform(scrollY, [0, 400], [1, 0.2]);
+
+  const titleText = "Facing the Furies";
+  const words = titleText.split(" ");
+  let letterCounter = 0;
+
   return (
     <div className="min-h-screen bg-[#0D0B0A] text-[#F2EDE8]">
-      {/* SECTION 1: HERO BANNER */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 overflow-hidden border-b border-[#723328]/40">
-        {/* Background Gritty Glows */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#723328]/30 via-[#0D0B0A] to-[#0D0B0A] pointer-events-none" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#FF6B1A]/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* SECTION 1: HERO BANNER WITH PARALLAX & SPLIT LETTERS */}
+      <section className="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden border-b border-[#723328]/40">
+        <EmberParticles />
+        {/* Parallax Background Glow */}
+        <motion.div
+          style={{ y: backgroundY }}
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#723328]/35 via-[#0D0B0A] to-[#0D0B0A] pointer-events-none"
+        />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#FF6B1A]/12 rounded-full blur-[140px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1F1715] border border-[#723328] text-[#E8A317] text-xs font-mono uppercase tracking-widest mb-6 shadow-md">
+        <motion.div
+          style={{ opacity: textOpacity }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1F1715] border border-[#723328] text-[#E8A317] text-xs font-mono uppercase tracking-widest mb-6 shadow-md"
+          >
             <Shield className="w-3.5 h-3.5 text-[#FF6B1A]" /> Military Veteran Founded Alt-Rock • El Paso, Texas
-          </div>
+          </motion.div>
 
-          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter uppercase mb-6 bg-gradient-to-b from-[#F2EDE8] via-[#FF6B1A] to-[#723328] bg-clip-text text-transparent drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
-            Facing the Furies
+          {/* Split-letter Hero Headline Animation with Word Wrapping */}
+          <h1 className="text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter uppercase mb-6 flex flex-wrap justify-center gap-x-3 sm:gap-x-6 overflow-hidden">
+            {words.map((word, wordIndex) => (
+              <span key={wordIndex} className="inline-block whitespace-nowrap">
+                {word.split("").map((char) => {
+                  const currentIndex = letterCounter++;
+                  return (
+                    <motion.span
+                      key={currentIndex}
+                      initial={{ opacity: 0, y: 60, rotate: currentIndex % 2 === 0 ? 8 : -8 }}
+                      animate={{ opacity: 1, y: 0, rotate: 0 }}
+                      transition={{ duration: 0.8, delay: currentIndex * 0.04, ease: [0.2, 0.65, 0.3, 0.9] }}
+                      className="inline-block bg-gradient-to-b from-[#F2EDE8] via-[#FF6B1A] to-[#723328] bg-clip-text text-transparent drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
+                    >
+                      {char}
+                    </motion.span>
+                  );
+                })}
+              </span>
+            ))}
           </h1>
 
-          <p className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-widest text-[#E8A317] mb-8 font-mono">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-widest text-[#E8A317] mb-8 font-mono"
+          >
             Hard Pop-Rock from El Paso, Texas
-          </p>
+          </motion.p>
 
-          <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#F2EDE8]/80 leading-relaxed mb-10">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="max-w-3xl mx-auto text-base sm:text-lg text-[#F2EDE8]/80 leading-relaxed mb-10"
+          >
             Muscular, emotional 90s-rooted alternative rock about failed love, betrayal, and toxic attraction. Recorded raw and analog on a TASCAM DP-32SD with zero plugins or correction software.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 1 }}
+            className="flex flex-wrap items-center justify-center gap-4"
+          >
             <button
               onClick={() => {
                 onRouteChange('music');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="px-8 py-4 rounded bg-[#FF6B1A] text-[#0D0B0A] font-black uppercase tracking-widest text-sm hover:bg-[#ff853a] transition-all shadow-[0_0_25px_rgba(255,107,26,0.5)] flex items-center gap-2"
+              className="px-8 py-4 rounded bg-[#FF6B1A] text-[#0D0B0A] font-black uppercase tracking-widest text-sm hover:bg-[#ff853a] hover:scale-105 transition-all shadow-[0_0_25px_rgba(255,107,26,0.5)] flex items-center gap-2"
             >
               <Headphones className="w-5 h-5" /> Explore All Songs & Players <ArrowRight className="w-4 h-4" />
             </button>
@@ -50,19 +105,25 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
               href={SOCIAL_LINKS.bandlab}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 rounded bg-[#1F1715] text-[#F2EDE8] border-2 border-[#723328] font-bold uppercase tracking-widest text-sm hover:border-[#FF6B1A] transition-all"
+              className="px-8 py-4 rounded bg-[#1F1715] text-[#F2EDE8] border-2 border-[#723328] font-bold uppercase tracking-widest text-sm hover:border-[#FF6B1A] hover:scale-105 transition-all"
             >
               BandLab Official Hub
             </a>
-          </div>
+          </motion.div>
 
-          {/* EP Art Teaser Banner */}
-          <div className="mt-16 max-w-4xl mx-auto bg-gradient-to-r from-[#171110] via-[#1D1412] to-[#171110] border border-[#723328]/70 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 shadow-2xl">
+          {/* EP Art Teaser Banner with Glowing Ember Border */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mt-16 max-w-4xl mx-auto bg-gradient-to-r from-[#171110] via-[#1D1412] to-[#171110] border-2 border-[#FF6B1A] animate-ember-glow rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 shadow-2xl"
+          >
             <div className="w-32 h-32 md:w-40 md:h-40 rounded-xl overflow-hidden border-2 border-[#FF6B1A] flex-shrink-0 shadow-lg relative group">
               <img
                 src={EP_ART_URL}
                 alt="Queen of Oblivion EP"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-cover animate-ken-burns group-hover:scale-110 transition-transform duration-500"
               />
             </div>
             <div className="text-left">
@@ -85,12 +146,18 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
                 Listen to EP Tracks Below <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* SECTION 2: FEATURED TRACK */}
-      <section className="py-20 bg-[#120E0D] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-20 bg-[#120E0D] border-b border-[#723328]/30"
+      >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-mono uppercase tracking-widest text-[#FF6B1A] mb-2 block">
@@ -104,10 +171,16 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
 
           <SongPlayerCard song={featuredSong} featured={true} />
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 3: EP STORY ARC TEASER */}
-      <section className="py-20 bg-[#0D0B0A] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-20 bg-[#0D0B0A] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -121,22 +194,46 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
                 The <span className="text-[#FF6B1A] font-bold">"Queen of Oblivion" EP</span> traces the agonizing breakdown of connection across four distinct chapters:
               </p>
               <ul className="space-y-4 text-sm text-[#F2EDE8]/80 mb-8 font-mono">
-                <li className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50">
+                <motion.li
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50"
+                >
                   <span className="text-[#FF6B1A] font-black">01</span>
                   <span>Problems & toxic attraction (Thorn)</span>
-                </li>
-                <li className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50">
+                </motion.li>
+                <motion.li
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50"
+                >
                   <span className="text-[#FF6B1A] font-black">02</span>
                   <span>The inevitable break-up & mixed signals</span>
-                </li>
-                <li className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50">
+                </motion.li>
+                <motion.li
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50"
+                >
                   <span className="text-[#FF6B1A] font-black">03</span>
                   <span>"Can we be friends?" when she turns cold and bitter ("Queen of Oblivion")</span>
-                </li>
-                <li className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50">
+                </motion.li>
+                <motion.li
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="flex items-start gap-3 bg-[#15100E] p-3 rounded border border-[#723328]/50"
+                >
                   <span className="text-[#FF6B1A] font-black">04</span>
                   <span>Deep emotional reflection on the past ("All Along")</span>
-                </li>
+                </motion.li>
               </ul>
               <button
                 onClick={() => {
@@ -158,10 +255,16 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 4: PRESS QUOTE STRIP */}
-      <section className="py-16 bg-gradient-to-r from-[#15100E] via-[#1F1412] to-[#15100E] border-y border-[#723328]/60">
+      <motion.section
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-gradient-to-r from-[#15100E] via-[#1F1412] to-[#15100E] border-y border-[#723328]/60"
+      >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
             <Award className="w-6 h-6 text-[#FF6B1A]" />
@@ -180,10 +283,16 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 5: LATEST SONGS ROW */}
-      <section className="py-20 bg-[#0D0B0A]">
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-20 bg-[#0D0B0A]"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-4">
             <div>
@@ -211,10 +320,16 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 6: RECORDING ETHOS */}
-      <section className="py-20 bg-[#120E0D] border-t border-[#723328]/40 text-center">
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-20 bg-[#120E0D] border-t border-[#723328]/40 text-center"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="w-16 h-16 rounded-full bg-[#723328] border-2 border-[#FF6B1A] flex items-center justify-center mx-auto mb-6 shadow-[0_0_20px_rgba(255,107,26,0.3)]">
             <Disc className="w-8 h-8 text-[#F2EDE8]" />
@@ -235,7 +350,7 @@ export const Home: React.FC<HomeProps> = ({ onRouteChange }) => {
             Read Our Story & Veteran Roots
           </button>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

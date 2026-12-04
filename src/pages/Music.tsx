@@ -2,6 +2,7 @@ import React from 'react';
 import { SONGS, YOUTUBE_VIDEOS, EP_ART_URL } from '../data/bandData';
 import { SongPlayerCard } from '../components/SongPlayerCard';
 import { Headphones, Disc, Video, Sparkles, Shield, AlertCircle, ArrowDown } from 'lucide-react';
+import { motion } from 'motion/react';
 
 interface MusicProps {
   onRouteChange: (route: string) => void;
@@ -31,7 +32,12 @@ export const Music: React.FC<MusicProps> = () => {
     <div className="min-h-screen bg-[#0D0B0A] text-[#F2EDE8] pt-24 pb-20">
       {/* SECTION 1: MUSIC HERO */}
       <section className="py-16 bg-gradient-to-b from-[#15100E] via-[#0D0B0A] to-[#0D0B0A] border-b border-[#723328]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1F1715] border border-[#723328] text-[#E8A317] text-xs font-mono uppercase tracking-widest mb-4">
             <Headphones className="w-3.5 h-3.5 text-[#FF6B1A]" /> Complete Catalog • 8 Songs Play In-Page
           </div>
@@ -44,15 +50,21 @@ export const Music: React.FC<MusicProps> = () => {
           <div className="flex items-center justify-center gap-2 text-xs font-mono text-[#FF6B1A]">
             <Sparkles className="w-4 h-4" /> Zero plugins • 100% TASCAM DP-32SD Hardware Analog Mixes
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* SECTION 2: QUEEN OF OBLIVION EP SECTION */}
-      <section className="py-16 bg-[#120E0D] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#120E0D] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center gap-8 mb-12 bg-[#1A1210] border border-[#723328]/70 p-8 rounded-2xl shadow-xl">
+          <div className="flex flex-col md:flex-row items-center gap-8 mb-12 bg-[#1A1210] border-2 border-[#FF6B1A] animate-ember-glow p-8 rounded-2xl shadow-xl">
             <div className="w-40 h-40 rounded-xl overflow-hidden border-2 border-[#FF6B1A] flex-shrink-0 shadow-lg">
-              <img src={EP_ART_URL} alt="Queen of Oblivion EP" className="w-full h-full object-cover" />
+              <img src={EP_ART_URL} alt="Queen of Oblivion EP" className="w-full h-full object-cover animate-ken-burns" />
             </div>
             <div>
               <span className="text-xs font-mono text-[#E8A317] uppercase tracking-widest block mb-1">
@@ -77,10 +89,16 @@ export const Music: React.FC<MusicProps> = () => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 3: ORIGINAL SINGLES & FAN FAVOURITES */}
-      <section className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <span className="text-xs font-mono uppercase tracking-widest text-[#FF6B1A] mb-2 block">
@@ -102,10 +120,16 @@ export const Music: React.FC<MusicProps> = () => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 4: RAW DAWGZ COVERS SIDE PROJECT */}
-      <section className="py-16 bg-[#120E0D] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#120E0D] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <span className="text-xs font-mono uppercase tracking-widest text-[#E8A317] mb-2 block">
@@ -129,10 +153,16 @@ export const Music: React.FC<MusicProps> = () => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 5: YOUTUBE BACKUP EMBEDS */}
-      <section className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <span className="text-xs font-mono uppercase tracking-widest text-[#FF6B1A] mb-2 block">
@@ -195,10 +225,16 @@ export const Music: React.FC<MusicProps> = () => {
             })}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 6: RECORDING ETHOS GUARANTEE */}
-      <section className="py-16 bg-[#15100E] text-center">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#15100E] text-center"
+      >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="text-2xl font-black uppercase text-[#E8A317] mb-3">
             8 Songs Play Right Here In-Page
@@ -207,7 +243,7 @@ export const Music: React.FC<MusicProps> = () => {
             8 songs play right here in-page with working BandLab players and YouTube backups. The original EP version of "All Along" is listed with an in-page notice and a direct jump link to its playable remix on this same page.
           </p>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

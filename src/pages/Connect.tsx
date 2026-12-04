@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SOCIAL_LINKS } from '../data/bandData';
 import { ExternalLink, MessageSquare, Radio, Shield, Send, CheckCircle2, Sparkles } from 'lucide-react';
+import { motion } from 'motion/react';
 
 interface ConnectProps {
   onRouteChange: (route: string) => void;
@@ -54,7 +55,12 @@ export const Connect: React.FC<ConnectProps> = () => {
     <div className="min-h-screen bg-[#0D0B0A] text-[#F2EDE8] pt-24 pb-20">
       {/* SECTION 1: CONNECT HERO */}
       <section className="py-16 bg-gradient-to-b from-[#15100E] via-[#0D0B0A] to-[#0D0B0A] border-b border-[#723328]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+        >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1F1715] border border-[#723328] text-[#E8A317] text-xs font-mono uppercase tracking-widest mb-4">
             <MessageSquare className="w-3.5 h-3.5 text-[#FF6B1A]" /> Official Channels & Direct Contact
           </div>
@@ -64,11 +70,17 @@ export const Connect: React.FC<ConnectProps> = () => {
           <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#F2EDE8]/80 leading-relaxed">
             Follow Facing the Furies across verified official networks. Reach out directly via BandLab DM to connect with Fernie and Adam.
           </p>
-        </div>
+        </motion.div>
       </section>
 
       {/* SECTION 2: OFFICIAL PLATFORM CARDS */}
-      <section className="py-16 bg-[#120E0D] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#120E0D] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <span className="text-xs font-mono uppercase tracking-widest text-[#FF6B1A] mb-2 block">
@@ -87,7 +99,7 @@ export const Connect: React.FC<ConnectProps> = () => {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-[#1A1210] border border-[#723328]/70 hover:border-[#FF6B1A] rounded-2xl p-8 transition-all duration-300 shadow-xl flex flex-col justify-between"
+                className="group bg-[#1A1210] border border-[#723328]/70 hover:border-[#FF6B1A] hover:-translate-y-1.5 hover:shadow-[0_15px_35px_rgba(255,107,26,0.3)] rounded-2xl p-8 transition-all duration-300 shadow-xl flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-4">
@@ -111,12 +123,18 @@ export const Connect: React.FC<ConnectProps> = () => {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 3: CONTACT NOTE (BANDLAB DM) */}
-      <section className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-gradient-to-r from-[#171110] via-[#1D1412] to-[#171110] border border-[#723328] rounded-2xl p-8 md:p-12 shadow-2xl">
+          <div className="bg-gradient-to-r from-[#171110] via-[#1D1412] to-[#171110] border-2 border-[#FF6B1A] animate-ember-glow rounded-2xl p-8 md:p-12 shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-[#723328] border-2 border-[#FF6B1A] flex items-center justify-center mx-auto mb-6">
               <MessageSquare className="w-8 h-8 text-[#F2EDE8]" />
             </div>
@@ -130,16 +148,22 @@ export const Connect: React.FC<ConnectProps> = () => {
               href={SOCIAL_LINKS.bandlab}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded bg-[#FF6B1A] text-[#0D0B0A] font-black uppercase tracking-widest text-sm hover:bg-[#ff853a] transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded bg-[#FF6B1A] text-[#0D0B0A] font-black uppercase tracking-widest text-sm hover:bg-[#ff853a] hover:scale-105 transition-all shadow-md"
             >
               Send BandLab Message <ExternalLink className="w-4 h-4" />
             </a>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 4: QUICK FACTS */}
-      <section className="py-16 bg-[#120E0D] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#120E0D] border-b border-[#723328]/30"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <span className="text-xs font-mono uppercase tracking-widest text-[#E8A317] mb-2 block">
@@ -151,32 +175,38 @@ export const Connect: React.FC<ConnectProps> = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center">
+            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center hover:border-[#FF6B1A] transition-colors">
               <Shield className="w-8 h-8 text-[#FF6B1A] mx-auto mb-3" />
               <h3 className="font-black uppercase text-[#F2EDE8] mb-1">El Paso, Texas</h3>
               <p className="text-xs text-[#F2EDE8]/70">Based out of West Texas</p>
             </div>
-            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center">
+            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center hover:border-[#FF6B1A] transition-colors">
               <Radio className="w-8 h-8 text-[#FF6B1A] mx-auto mb-3" />
               <h3 className="font-black uppercase text-[#F2EDE8] mb-1">Hard Pop-Rock</h3>
               <p className="text-xs text-[#F2EDE8]/70">90s-Rooted Alternative</p>
             </div>
-            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center">
+            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center hover:border-[#FF6B1A] transition-colors">
               <Sparkles className="w-8 h-8 text-[#FF6B1A] mx-auto mb-3" />
               <h3 className="font-black uppercase text-[#F2EDE8] mb-1">Zero Plugins</h3>
               <p className="text-xs text-[#F2EDE8]/70">TASCAM DP-32SD Analog</p>
             </div>
-            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center">
+            <div className="bg-[#1A1210] p-6 rounded-xl border border-[#723328]/60 text-center hover:border-[#FF6B1A] transition-colors">
               <Shield className="w-8 h-8 text-[#FF6B1A] mx-auto mb-3" />
               <h3 className="font-black uppercase text-[#F2EDE8] mb-1">Veteran Founded</h3>
               <p className="text-xs text-[#F2EDE8]/70">Marine & Army Service</p>
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 5: FAN VIBE NOTE / GUESTBOOK */}
-      <section className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#0D0B0A] border-b border-[#723328]/30"
+      >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#15100E] border border-[#723328] rounded-2xl p-8 shadow-xl">
             <h3 className="text-xl font-black uppercase text-[#E8A317] mb-2 text-center">
@@ -228,10 +258,16 @@ export const Connect: React.FC<ConnectProps> = () => {
             )}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* SECTION 6: FINAL CTA */}
-      <section className="py-16 bg-[#120E0D] text-center">
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="py-16 bg-[#120E0D] text-center"
+      >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h3 className="text-2xl font-black uppercase text-[#F2EDE8] mb-3">
             Ready to Dive Into the Music?
@@ -243,12 +279,12 @@ export const Connect: React.FC<ConnectProps> = () => {
             href={SOCIAL_LINKS.bandlab}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded bg-[#723328] text-[#F2EDE8] font-bold uppercase tracking-widest text-xs hover:bg-[#8e4033] transition-all border border-[#FF6B1A]/50"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded bg-[#723328] text-[#F2EDE8] font-bold uppercase tracking-widest text-xs hover:bg-[#8e4033] hover:scale-105 transition-all border border-[#FF6B1A]/50"
           >
             Open BandLab Hub <ExternalLink className="w-4 h-4" />
           </a>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };
