@@ -1,0 +1,6 @@
+{
+  "name": "Facing the Furies Artist Website",
+  "description": "Multi-page alt-rock artist website for Facing the Furies from El Paso, Texas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
