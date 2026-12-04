@@ -1,15 +1,19 @@
 import React from 'react';
 import { Song } from '../types';
-import { Play, Disc, Headphones, Sparkles } from 'lucide-react';
+import { Play, Disc, Headphones, Sparkles, ArrowDown } from 'lucide-react';
 
 interface SongPlayerCardProps {
   song: Song;
   featured?: boolean;
+  onJumpToRemix?: () => void;
 }
 
-export const SongPlayerCard: React.FC<SongPlayerCardProps> = ({ song, featured = false }) => {
+export const SongPlayerCard: React.FC<SongPlayerCardProps> = ({ song, featured = false, onJumpToRemix }) => {
+  const isOriginalEpVersion = song.id === 'all-along-original';
+
   return (
     <div
+      id={song.id === 'all-along' ? 'remix-track-card' : undefined}
       className={`relative rounded-xl border transition-all duration-300 overflow-hidden ${
         featured
           ? 'bg-gradient-to-br from-[#1A1210] via-[#120D0C] to-[#0D0B0A] border-[#FF6B1A] shadow-[0_0_30px_rgba(255,107,26,0.25)] p-6 md:p-8'
@@ -25,7 +29,6 @@ export const SongPlayerCard: React.FC<SongPlayerCardProps> = ({ song, featured =
               alt={song.title}
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
               onError={(e) => {
-                // Fallback image if azureedge is unreachable
                 (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=150&q=80";
               }}
             />
@@ -60,18 +63,38 @@ export const SongPlayerCard: React.FC<SongPlayerCardProps> = ({ song, featured =
         "{song.description}"
       </p>
 
-      {/* Embedded BandLab Player - Exact iframe requested */}
-      <div className="rounded-lg overflow-hidden border border-[#723328]/50 bg-[#070505] shadow-inner">
-        <iframe
-          src={`https://www.bandlab.com/embed/?id=${song.bandlabId}`}
-          width="100%"
-          height="202"
-          frameBorder="0"
-          allowFullScreen
-          title={`${song.title} ${song.version}`}
-          className="w-full block"
-        ></iframe>
-      </div>
+      {/* Player or Notice */}
+      {isOriginalEpVersion ? (
+        <div className="rounded-lg border border-[#723328]/70 bg-[#171110] p-4 text-center">
+          <p className="text-xs font-mono text-[#E8A317] mb-2 uppercase tracking-wide">
+            Original EP Version Notice
+          </p>
+          <p className="text-sm text-[#F2EDE8]/90 mb-4 leading-relaxed">
+            The original EP version is not publicly streaming on BandLab yet.
+          </p>
+          {onJumpToRemix && (
+            <button
+              onClick={onJumpToRemix}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#723328] text-[#F2EDE8] font-bold uppercase tracking-widest text-xs hover:bg-[#8e4033] transition-colors border border-[#FF6B1A]/40 shadow-sm"
+            >
+              <span>Listen to the Provoke My Heart Remix</span>
+              <ArrowDown className="w-3.5 h-3.5 text-[#FF6B1A]" />
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="rounded-lg overflow-hidden border border-[#723328]/50 bg-[#070505] shadow-inner">
+          <iframe
+            src={`https://www.bandlab.com/embed/?id=${song.bandlabId}`}
+            width="100%"
+            height="202"
+            frameBorder="0"
+            allowFullScreen
+            title={`${song.title} ${song.version}`}
+            className="w-full block"
+          ></iframe>
+        </div>
+      )}
     </div>
   );
 };
