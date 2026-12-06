@@ -97,6 +97,24 @@ export const Footer: React.FC<FooterProps> = ({ onRouteChange }) => {
                   <ExternalLink className="w-4 h-4 text-[#E8A317]" /> ReverbNation
                 </a>
               </li>
+              <li>
+                <a
+                  href={SOCIAL_LINKS.spotify}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-[#FF6B1A] transition-colors font-semibold"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="w-4 h-4 text-[#E8A317] shrink-0"
+                  >
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.306a.748.748 0 0 1-1.03.249c-2.82-1.723-6.37-2.112-10.551-1.157a.75.75 0 0 1-.334-1.462c4.576-1.046 8.5-.596 11.666 1.34.354.216.465.678.249 1.03zm1.469-3.268a.937.937 0 0 1-1.289.308c-3.227-1.984-8.148-2.559-11.966-1.4a.937.937 0 1 1-.544-1.793c4.361-1.324 9.782-.682 13.49 1.596.44.27.579.847.309 1.289zm.126-3.403c-3.87-2.299-10.256-2.51-13.95-1.389a1.124 1.124 0 1 1-.653-2.152c4.242-1.287 11.294-1.038 15.752 1.608a1.124 1.124 0 0 1-1.149 1.933z" />
+                  </svg>
+                  Spotify Profile
+                </a>
+              </li>
             </ul>
           </div>
         </div>

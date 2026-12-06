@@ -10,6 +10,7 @@ export const SOCIAL_LINKS = {
   youtube: "https://www.youtube.com/@ftfband_official",
   soundcloud: "https://soundcloud.com/facing_the_furies",
   reverbnation: "https://www.reverbnation.com/Facing_the_furies",
+  spotify: "https://open.spotify.com/user/31askyoc3y7f4pythmeq5x5qoskq",
 };
 
 export const SONGS: Song[] = [

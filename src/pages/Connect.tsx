@@ -49,6 +49,14 @@ export const Connect: React.FC<ConnectProps> = () => {
       description: 'Independent artist profile and community charts from El Paso, Texas.',
       badge: 'Indie Hub',
     },
+    {
+      name: 'Spotify Profile',
+      handle: 'User Profile',
+      url: SOCIAL_LINKS.spotify,
+      description: 'Official Spotify user profile for Facing the Furies.',
+      badge: 'User Profile',
+      isSpotify: true,
+    },
   ];
 
   return (
@@ -108,7 +116,17 @@ export const Connect: React.FC<ConnectProps> = () => {
                     </span>
                     <ExternalLink className="w-5 h-5 text-[#FF6B1A] group-hover:scale-110 transition-transform" />
                   </div>
-                  <h3 className="text-2xl font-black text-[#F2EDE8] uppercase mb-1 group-hover:text-[#FF6B1A] transition-colors">
+                  <h3 className="text-2xl font-black text-[#F2EDE8] uppercase mb-1 group-hover:text-[#FF6B1A] transition-colors flex items-center gap-2.5">
+                    {'isSpotify' in p && p.isSpotify && (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="w-6 h-6 text-[#E8A317] shrink-0"
+                      >
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.306a.748.748 0 0 1-1.03.249c-2.82-1.723-6.37-2.112-10.551-1.157a.75.75 0 0 1-.334-1.462c4.576-1.046 8.5-.596 11.666 1.34.354.216.465.678.249 1.03zm1.469-3.268a.937.937 0 0 1-1.289.308c-3.227-1.984-8.148-2.559-11.966-1.4a.937.937 0 1 1-.544-1.793c4.361-1.324 9.782-.682 13.49 1.596.44.27.579.847.309 1.289zm.126-3.403c-3.87-2.299-10.256-2.51-13.95-1.389a1.124 1.124 0 1 1-.653-2.152c4.242-1.287 11.294-1.038 15.752 1.608a1.124 1.124 0 0 1-1.149 1.933z" />
+                      </svg>
+                    )}
                     {p.name}
                   </h3>
                   <p className="text-xs font-mono text-[#E8A317] mb-4">{p.handle}</p>
@@ -117,7 +135,7 @@ export const Connect: React.FC<ConnectProps> = () => {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-[#723328]/40 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF6B1A]">
-                  Visit Official {p.name} <ExternalLink className="w-3.5 h-3.5" />
+                  Visit {p.name} <ExternalLink className="w-3.5 h-3.5" />
                 </div>
               </a>
             ))}
